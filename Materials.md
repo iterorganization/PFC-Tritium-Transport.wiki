@@ -32,7 +32,7 @@ class Trap:
 | Parameter | Type | Units | Example | Description |
 |-----------|------|-------|---------|-------------|
 | **Trap_density** | float | atomic fraction | 0.0001, 0.0008, 0.687 | Trap concentration as a **fraction of material atomic density**. Must be > 0 to create a trap. Absolute trap density = `Trap_density × Material.Mat_density` (atoms/m³) |
-| **k_0** | float | m³/s (or atomic units) | 3.58e-16, 7.46e-17 | Trap capture rate prefactor. Used in Arrhenius form: k(T) = k_0 × exp(-E_k / (kB × T)) |
+| **k_0** | float | 1/s | 3.58e-16, 7.46e-17 | Trap capture rate prefactor. Used in Arrhenius form: k(T) = k_0 × exp(-E_k / (kB × T)) |
 | **E_k** | float | eV | 0.28, 0.3, 0.59 | Capture activation energy.  |
 | **p_0** | float | 1/s | 1e13 | Release rate prefactor. Used in Arrhenius form: p(T) = p_0 × exp(-E_p / (kB × T)) |
 | **E_p** | float | eV | 0.85, 1.052, 0.7 | Release activation energy (binding energy).  |

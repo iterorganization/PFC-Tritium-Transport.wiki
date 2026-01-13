@@ -5,7 +5,7 @@
 Simulation results are exported as **JSON files** containing:
 - **Time-resolved quantities**: Mobile species concentrations, surface fluxes, trap occupancies
 - **Bin metadata**: Configuration, material properties, geometry
-- **Temperature profile**: Surface temperature over time
+- **Temperature**: Surface temperature over time
 
 Each bin simulation produces a single JSON result file with the naming convention:
 ```
@@ -90,20 +90,6 @@ The JSON file is a flat dictionary with the following types of entries:
   - Actually "total particles" if integrated over volume, but reported as concentration averaged over entire domain
 - **Physical meaning**: Indicates how much hydrogen is dissolved/mobile in the material at each time step
 
-**Physical Interpretation**:
-- **Rising**: Hydrogen is implanting faster than it diffuses out or traps
-- **Plateauing**: Steady-state reached; implantation = diffusion + trapping
-- **Falling**: During waiting phases; hydrogen is diffusing out or being trapped
-
-**Typical Range** (for W, flat-top plasma):
-- Lower bound: ~1e8 part/m³ (fresh material, low implantation)
-- Upper bound: ~1e17 part/m³ (heavily implanted, end of long flat-top)
-
-**D vs T Ratio**:
-- Determined by incident flux composition (tritium_fraction in Pulse)
-- If tritium_fraction=0.5 (50/50 D/T), then D ≈ T in steady state
-- If tritium_fraction=0.0 (deuterium only), then T ≈ 0, D dominant
-
 ---
 
 ### Surface Flux Quantities
@@ -118,24 +104,7 @@ The JSON file is a flat dictionary with the following types of entries:
 **Definition**:
 - Integrated particle flux crossing the plasma-facing surface (x=0) per unit time
 - **Unit**: part/m²/s (particles per square meter per second)
-- **Physical meaning**: How fast hydrogen atoms/ions are hitting the surface
-
-**Drivers**:
-- Plasma flux from scenario (pulse type, phase)
-- Ion scaling factor (for ion component)
-- Tritium fraction (splits D vs T components)
-
-**Relationship**:
-- Total incident flux = D_inlet_flux + T_inlet_flux
-- During ramp-up/ramp-down phases: flux smoothly transitions
-- During steady-state: constant
-- During waiting phase: zero (no plasma)
-
-**Typical Example** (FP pulse with tritium_fraction=0.5):
-- Flat-top: ~1e14 part/m²/s total
-- Ramp-up (0–429 s): Linear increase from 0 to 1e14
-- Steady-state (429–1079 s): Constant 1e14
-- Ramp-down (1079–1534 s): Linear decrease from 1e14 to 0
+- **Physical meaning**: How fast hydrogen atoms/ions are entering/escaping the surface
 
 ---
 
@@ -151,22 +120,6 @@ The JSON file is a flat dictionary with the following types of entries:
 - **Unit**: part/m²/s
 - **Physical meaning**: How fast hydrogen is escaping through the back of the material
 
-**Interpretation**:
-- **Zero or very small**: Hydrogen hasn't reached the rear yet, or it's trapped
-- **Increasing over time**: Hydrogen is diffusing through the material
-- **Plateau**: Hydrogen has broken through; now diffusing at steady rate
-
-**Time-to-Breakthrough**:
-- Depends on material thickness, temperature, and diffusivity
-- **W at 343 K**: ~1000–10000 s for breakthrough
-- **B at 343 K**: Faster (~100–1000 s due to lower D0)
-- **SS at 343 K**: Similar to B
-
-**Integration Over Time**:
-To get total integrated flux (moles or atoms that escaped):
-```python
-total_escaped = np.trapz(outlet_flux_data, x=time_array)  # area under curve
-```
 
 ---
 
@@ -186,28 +139,6 @@ total_escaped = np.trapz(outlet_flux_data, x=time_array)  # area under curve
 - **Unit**: part/m³ (similar to mobile species; actually total in volume)
 - **Physical meaning**: How much hydrogen is "stuck" in each trap type
 
-**Trap Identification**:
-- `trap1`: First trap from material definition (typically shallow, E_p ~0.1–0.2 eV)
-- `trap2`: Second trap from material definition (typically deeper, E_p ~0.5–1.0 eV)
-- Material defines number and properties of traps (see `MATERIALS_REFERENCE.md`)
-
-**Physical Interpretation**:
-- **Rising**: Hydrogen is being captured by traps faster than it's released
-- **Plateau**: Trap saturation or equilibrium; capture rate = release rate
-- **Falling**: During waiting phases; trapped hydrogen is thermally released
-
-**Temperature Dependence**:
-- Release rate ∝ exp(-E_p / kB T)
-- Cold material (low T): Traps fill and stay filled
-- Hot material (high T): Traps fill but hydrogen escapes quickly
-- **W at 343 K**: Traps can fill significantly
-- **W at 600 K**: Traps fill less; more thermal release
-
-**D vs T in Traps**:
-- If incident tritium_fraction=0.5, expect trap1_D ≈ trap1_T
-- T may show slower filling (lower incident flux for T during some pulses)
-- T may show more rapid release (slightly different E_p or k_0 values if defined)
-
 ---
 
 ### Time Array
@@ -222,23 +153,6 @@ total_escaped = np.trapz(outlet_flux_data, x=time_array)  # area under curve
 - Array of simulation time points where quantities are evaluated
 - **Unit**: seconds
 - **Type**: List of floats
-
-**Properties**:
-- **Non-uniform spacing**: Denser at the beginning and during phase transitions, sparser during waiting
-- **Driven by adaptive timestepper**: 
-  - Smaller steps during ramp-up/ramp-down and plasma pulses
-  - Larger steps during waiting phases
-  - Key milestones at pulse boundaries
-
-**Typical Values**:
-- Starts at ~0.001 s (very small for initialization)
-- Ends at scenario maximum time (e.g., 1534 s for 1 FP pulse in test_adri_csv)
-- Number of points: 1000–10000 (depends on scenario complexity)
-
-**Example (test_adri_csv)**: 
-- FP pulse: 429+650+455 = 1534 s
-- Most time points in FP period
-- Only 1 entry for waiting (waiting=0 in test_adri_csv FP pulse)
 
 ---
 
@@ -332,7 +246,7 @@ total_escaped = np.trapz(outlet_flux_data, x=time_array)  # area under curve
 
 ---
 
-## Temperature Profile
+## Temperature
 
 ### `"temperature_at_x0"` — Surface Temperature Over Time
 
@@ -351,27 +265,7 @@ total_escaped = np.trapz(outlet_flux_data, x=time_array)  # area under curve
 - For SS: Simplified correlation
 - For BAKE pulses: Special hardcoded temperature profile
 
-**Typical Profiles**:
 
-**FP (flat-top) pulse with ramp**:
-```
-0–429 s (ramp-up):        343 K → 483 K (linear)
-429–1079 s (steady):      483 K (constant)
-1079–1534 s (ramp-down):  483 K → 343 K (linear)
-1534+ s (waiting):        343 K (coolant temperature)
-```
-
-**BAKE pulse** (thermal conditioning):
-```
-0–1000 s (heat ramp):      343 K → 550 K (or configured value)
-1000–4000 s (hold):        550 K (constant high T)
-4000–5000 s (cool ramp):   550 K → 343 K (linear)
-```
-
-**RISP pulse** (maintenance):
-```
-Throughout:  Low heat, T ≈ 343–400 K
-```
 
 **Usage**:
 - Verify temperature evolution matches scenario pulses
@@ -482,15 +376,6 @@ with open("result.json") as f:
 D_concentration = data["D"]["data"]  # Extract numeric array
 t = data["t"]                         # Scalars/arrays stored directly
 ```
-
-### Numeric Precision
-
-- **Floating-point format**: IEEE 754 double precision (64-bit)
-- **Typical values**: Ranges from 1e-10 to 1e20 (parts/m³)
-- **JSON serialization**: Uses Python's default JSON encoder (15–17 significant digits)
-- **File size**: 1–50 MB per result file (depends on time point count and scenario duration)
-
----
 
 ## Post-Processing and Visualization
 

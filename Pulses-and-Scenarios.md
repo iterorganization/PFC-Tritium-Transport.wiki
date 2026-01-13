@@ -2,7 +2,7 @@
 
 ## Overview
 
-A **Scenario** defines the time-varying operational conditions of the reactor, consisting of a sequence of **Pulses**. Each pulse represents a distinct operational phase (e.g., flat-top plasma, maintenance, thermal cycles) with specific timings, heating/cooling profiles, and hydrogen isotope composition.
+A **Scenario** defines the time-varying operational conditions of the reactor, consisting of a sequence of **Pulses**. Each pulse represents a distinct operational phase (e.g., full-power plasma, maintenance, thermal cycles) with specific timings, heating/cooling profiles, and hydrogen isotope composition.
 
 Scenarios are defined as Python modules in the `scenarios/` folder. Each scenario file creates a `Scenario` object containing a list of `Pulse` objects and exports it as `scenario`.
 
@@ -313,13 +313,13 @@ The `periodic_pulse_function()` applies a step function that:
 
 | Type | Flux | Heat | Data Source | tritium_fraction Typical | Usage |
 |------|------|------|-------------|-------------------------|-------|
-| **FP** | Plasma-dependent | Yes | FP data table | 0.0–0.5 | Main operational phase (flat-top) |
+| **FP** | Plasma-dependent | Yes | FP data table | 0.0–0.5 | Main operational phase (full-power) |
 | **ICWC** | Low (auxiliary) | Yes | FP or ICWC data | 0.0 | Sustained low power or ramp-up |
 | **RISP** | Time-varying (stored) | Yes | RISP CSV files | 0.0 | Repeating transient pulses (maintenance, testing) |
 | **GDC** | Very low | Low | GDC data | 0.0 | Glow discharge cleaning |
 | **BAKE** | Zero (special) | Yes (ramped) | N/A (hardcoded T ramp) | 0.0 | Thermal conditioning cycle |
 
-### FP (Flat-Top)
+### FP (Full-Power)
 
 - **Flux**: Constant during steady state, ramped during ramp_up/ramp_down
 - **Data Source**: Single flux value per bin from FP data table

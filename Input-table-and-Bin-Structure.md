@@ -96,7 +96,7 @@ The `Thickness` and `Cu thickness` are used to:
 **Usage**: Control FESTIM's numerical solver behavior:
 - **rtol**: Tighter (lower) values increase accuracy but slow the solver
 - **atol**: Absolute tolerance; typically large for concentration units
-- **FP max. stepsize**: Smaller steps during sensitive flat-top phases
+- **FP max. stepsize**: Smaller steps during full-power pulses
 - **Max. stepsize no FP**: Larger steps during ramp-up/down to save computation
 
 These are stored in `BinConfiguration` and used by FESTIM's time-stepping scheme.
@@ -295,11 +295,10 @@ print(f"Rear BC: {config.bc_rear_surface}")
 ## Special Handling and Quirks
 
 ### 1. Material Matching
-- Material names in CSV are matched **case-insensitively** against `materials.csv`
-- If exact match fails, a case-insensitive search is performed
+- Material names in CSV are matched against `materials.csv`
 - **No** fuzzy matching; names must match exactly (ignoring case)
 
-### 2. Ion Flux Fraction
+### 2. Ion Flux Scaling Factor
 - `f (ion flux scaling factor)` = 0 means **no ion flux to this surface** (fully shadowed)
 
 ### 3. Mode Variations

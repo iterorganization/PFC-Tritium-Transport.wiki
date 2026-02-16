@@ -10,7 +10,7 @@
 - Transport, trapping, and reaction parameters are identical for both isotopes (FESTIM2 cannot define different coefficients for each species).
 
 ## Bulk Physics
-The framework uses the McNabb–Foster formulation. Let $c_m$ be the mobile concentration and $c_{t,i}$ the trapped concentration for trap family $i$, with diffusivity $D(T)$, trap density $n_i$, trapping rate $k_i$, detrapping rate $p_i$, and volumetric sources $S_j$. The flux is Fickian.
+The McNabb–Foster formulation is used. Let $c_m$ be the mobile concentration and $c_{t,i}$ the trapped concentration for trap family $i$ with diffusivity $D(T)$, trap density $n_i$, trapping rate $k_i$, detrapping rate $p_i$, and volumetric sources $S_j$.
 
 **Mobile and trapped concentrations (evolution equations)**
 $$
@@ -24,68 +24,70 @@ $$
 $$
 
 ## Arrhenius‑Law Coefficients
-Diffusion, trapping/de‑trapping, and recombination coefficients follow Arrhenius laws with activation energies \(E_\bullet\) and pre‑exponentials \(\bullet_0\):
-\[
+Diffusion, trapping/de‑trapping, and recombination coefficients follow Arrhenius laws (activation energies $E_\bullet$, pre‑exponentials $\bullet_0$):
+$$
 \begin{aligned}
-D(T) &= D_0\,\exp\!\left(-\frac{E_D}{k_B T}\right),\\[2pt]
-k_i(T) &= k_{i,0}\,\exp\!\left(-\frac{E_{k,i}}{k_B T}\right),\quad
-p_i(T) = p_{i,0}\,\exp\!\left(-\frac{E_{p,i}}{k_B T}\right),\\[2pt]
-K_r(T) &= K_{r,0}\,\exp\!\left(-\frac{E_{Kr}}{k_B T}\right),\quad
+D(T) &= D_0\,\exp\!\left(-\frac{E_D}{k_B T}\right),\\
+k_i(T) &= k_{i,0}\,\exp\!\left(-\frac{E_{k,i}}{k_B T}\right),\qquad
+p_i(T) = p_{i,0}\,\exp\!\left(-\frac{E_{p,i}}{k_B T}\right),\\
+K_r(T) &= K_{r,0}\,\exp\!\left(-\frac{E_{Kr}}{k_B T}\right),\qquad
 K_d(T) = K_{d,0}\,\exp\!\left(-\frac{E_{Kd}}{k_B T}\right).
 \end{aligned}
-\]
+$$
 
 ## Boundary Conditions (Affect Mobile Species Only)
 
 ### Plasma‑Facing Surface
+
 **Plasma implantation approximation (analytical surface concentration).**  
-We set the surface mobile concentration using an analytical approximation for plasma implantation. Let \(\varphi_{\mathrm{imp}}\) be the implantation flux, \(R_p\) the implantation range, and \(R_d(t)\) the diffusion depth. The steady‑state flux balance is
-\[
-\varphi_{\mathrm{imp}}=\varphi_{\mathrm{recomb}}+\varphi_{\mathrm{bulk}},\quad
+We set the surface mobile concentration using an analytical approximation for plasma implantation. Let $\varphi_{\mathrm{imp}}$ be the implantation flux, $R_p$ the implantation range, and $R_d(t)$ the diffusion depth. The steady‑state flux balance is
+$$
+\varphi_{\mathrm{imp}}=\varphi_{\mathrm{recomb}}+\varphi_{\mathrm{bulk}},
+\qquad
 \varphi_{\mathrm{bulk}} = D\cdot\frac{c_m}{R_d(t)-R_p}.
-\]
-When \(R_d\gg R_p\), \(\varphi_{\mathrm{bulk}}\to 0\) and the near‑surface relation becomes
-\[
+$$
+When $R_d\gg R_p$, $\varphi_{\mathrm{bulk}}\to 0$ and
+$$
 \varphi_{\mathrm{recomb}} = D\cdot\frac{c_m - c_0}{R_p} = \varphi_{\mathrm{imp}}
 \;\;\Rightarrow\;\;
 c_m = \frac{\varphi_{\mathrm{imp}}\,R_p}{D} + c_0.
-\]
+$$
 With second‑order recombination at the surface,
-\[
+$$
 \varphi_{\mathrm{recomb}} = K_r\,c_0^2 = \varphi_{\mathrm{imp}}
 \;\;\Rightarrow\;\;
 c_0 = \sqrt{\frac{\varphi_{\mathrm{imp}}}{K_r}},
-\]
+$$
 so that
-\[
+$$
 c_m \;=\; \frac{\varphi_{\mathrm{imp}}\,R_p}{D} \;+\; \sqrt{\frac{\varphi_{\mathrm{imp}}}{K_r}}.
-\]
-Including dissociation at pressure \(P\),
-\[
+$$
+Including dissociation at pressure $P$,
+$$
 c_m \;=\; \frac{\varphi_{\mathrm{imp}}\,R_p}{D} \;+\; \sqrt{\frac{\varphi_{\mathrm{imp}} + K_d P}{K_r}}.
-\]
-In the fast recombination limit (\(K_r \to \infty\)),
-\[
+$$
+In the fast recombination limit ($K_r \to \infty$),
+$$
 c_m \;=\; \frac{\varphi_{\mathrm{imp}}\,R_p}{D}.
-\]
+$$
 
-**Surface recombination (Robin BC).**  
-Volumetric sources of D and T (as mobile species) are defined in the material. A recombination flux at the surface is then applied based on the surface mobile concentration and material properties:
-\[
+**Surface recombination (Robin boundary condition).**  
+Volumetric sources of D and T (as mobile species) are defined within the material. A recombination flux at the surface is then applied based on the surface mobile concentration and material properties:
+$$
 \mathbf{J}\!\cdot\!\mathbf{n} \;=\; -D\,\nabla c_m\!\cdot\!\mathbf{n} \;=\; K_d P \;-\; K_r\,c_m^{\,n},
-\quad n\in\{1,2\}.
-\]
+\qquad n\in\{1,2\}.
+$$
 
 **Zero‑concentration boundary.**  
 Fixing the mobile concentration to zero at the surface:
-\[
+$$
 c_m = 0 \quad \text{(surface)}.
-\]
-This overestimates the recombination flux to the vacuum vessel, but is a reasonable approximation for fast‑recombination materials such as W.
+$$
+This overestimates the recombination flux to the vacuum vessel, but for fast‑recombination materials such as W, it is a reasonable approximation.
 
 ### Rear Surface
-- **No‑flux:** \(\mathbf{J}\!\cdot\!\mathbf{n} = 0\) (conservative for retention).
-- **Zero concentration:** \(c_m = 0\) (conservative for permeation).
+- **No‑flux:** $\mathbf{J}\!\cdot\!\mathbf{n} = 0$ (conservative for retention).
+- **Zero concentration:** $c_m = 0$ (conservative for permeation).
 
 ## Additional Notes
 - **Soret effect:** NOT IMPLEMENTED (not available in FESTIM2 yet).

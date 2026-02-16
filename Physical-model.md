@@ -18,7 +18,7 @@ $$
 \begin{aligned}
 \frac{\partial c_m}{\partial t} &= \nabla\!\cdot\!\big(D\,\nabla c_m\big)
 \;-\; \sum_i \frac{\partial c_{t,i}}{\partial t}
-\;+\; \sum_j S_j,\\[4pt]
+\;+\; \sum_j S_j,
 \frac{\partial c_{t,i}}{\partial t} &= k_i\,c_m\,(n_i - c_{t,i}) \;-\; p_i\,c_{t,i},\\[4pt]
 \mathbf{J} &= -\,D\,\nabla c_m.
 \end{aligned}

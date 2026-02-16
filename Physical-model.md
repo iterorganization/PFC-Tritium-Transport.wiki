@@ -6,7 +6,7 @@
 ## Hydrogen Transport with FESTIM2
 - H‑transport simulations are performed using FESTIM2.
 - Two hydrogen isotopes are considered: deuterium (D) and tritium (T). These are treated equivalently to H and D—this is purely nomenclature.
-- Transport, trapping, and reaction parameters are identical for both isotopes (FESTIM2 cannot define different coefficients for each species).
+- Transport, trapping, and reaction parameters are identical for both isotopes.
 
 ## Bulk Physics
 - The framework uses the McNabb and Foster equations.

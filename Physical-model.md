@@ -14,15 +14,8 @@ The McNabb–Foster formulation is used. Let $c_m$ be the mobile concentration a
 
 **Mobile and trapped concentrations (evolution equations)**
 
-$$
-\begin{aligned}
-\frac{\partial c_m}{\partial t} &= \nabla\!\cdot\!\big(D\,\nabla c_m\big)
-\;-\; \sum_i \frac{\partial c_{t,i}}{\partial t}
-\;+\; \sum_j S_j,
-\frac{\partial c_{t,i}}{\partial t} &= k_i\,c_m\,(n_i - c_{t,i}) \;-\; p_i\,c_{t,i},\\[4pt]
-\mathbf{J} &= -\,D\,\nabla c_m.
-\end{aligned}
-$$
+<img width="538" height="216" alt="image" src="https://github.com/user-attachments/assets/498a8a18-d6f2-405d-811a-f64211cf6676" />
+
 
 
 ## Arrhenius‑Law Coefficients

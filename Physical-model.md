@@ -1,4 +1,3 @@
-
 # PFC‑Tritium‑Transport / FESTIM2 Physical Framework
 
 ## Simulation Setup

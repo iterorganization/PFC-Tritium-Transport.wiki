@@ -20,31 +20,25 @@ PFC-Tritium-Transport/
 │   └── RISP_Wall_data.dat
 │
 ├── run_on_cluster/                # SLURM job submission scripts
-│   ├── slurm_new_csv_bin          # NEW: Run cases from input folder
+│   ├── slurm_folder_jobs.sh          # NEW: Run cases from input folder
 │   ├── slurm_new_csv_jobs.sh      # OLD: Run with default input_files/
 │   ├── run_new_csv_bin.py         # Main simulation runner
 │   └── run_bin_functions.py       # Helper functions
 │
 ├── plotting/                      # Post-processing and plotting scripts
 │   ├── plot_total_T_retention.py  # Plot T retention over time
-│   └── plots_CV36ST_v1_2/        # Output plots
+│   └── plots_CV36ST_v1_2/        # Output plots for a specific scenario
 │
-├── input_files/                   # DEFAULT input folder (can be used as template)
-│   ├── input_table.csv            # Bin definitions
-│   ├── materials.csv              # Material properties
-│   ├── mesh.py                    # Mesh configuration (BINS_MESHES dict)
-│   └── (no scenario file needed - loaded from scenarios/ folder)
 │
-├── input_files_2/                 # EXAMPLE: Custom input folder
+├── input_files/                 # EXAMPLE: Custom input folder
 │   ├── input_table.csv            # ✓ REQUIRED: Bin definitions
 │   ├── materials.csv              # ✓ REQUIRED: Material properties
 │   ├── mesh.py                    # ✓ REQUIRED: Mesh configuration
-│   ├── CV36ST_v1_2.py             # ✓ REQUIRED: Scenario file (any name)
-│   └── __pycache__/               # Auto-generated (ignore)
+│   └── scenario_name.py             # ✓ REQUIRED: Scenario file (any name)
 │
-├── scenarios/                     # OLD: Scenario files (for default input_files/)
-│   ├── do_nothing_K.py
-│   ├── just_glow_K.py
+├── scenarios/                     # OLD: Scenario files
+│   ├── scenario_1.py
+│   ├── scenario_2.py
 │   └── ... other scenarios
 │
 ├── results_*/                     # Output results folders
@@ -64,27 +58,27 @@ PFC-Tritium-Transport/
 
 ---
 
-## How to Run Cases: Two Approaches
+## How to Run Cases
 
-### **Approach 1: NEW - Using Custom Input Folder (Recommended)**
+### ** Input Folder **
 
 This is the new workflow that allows complete isolation of case definitions.
 
 #### Command:
 ```bash
 cd /path/to/PFC-Tritium-Transport
-./run_on_cluster/slurm_new_csv_bin input_files_2
-./run_on_cluster/slurm_new_csv_bin input_files_2 "1-5"          # Specific bins
-./run_on_cluster/slurm_new_csv_bin input_files_2 "1-5, 10-15"   # Multiple ranges
+./run_on_cluster/slurm_new_csv_bin input_files
+./run_on_cluster/slurm_new_csv_bin input_files "1-5"          # Specific bins
+./run_on_cluster/slurm_new_csv_bin input_files "1-5, 10-15"   # Multiple ranges
 ```
 
 #### Required Input Folder Structure:
 ```
-input_files_2/
+input_files
 ├── input_table.csv        ← Bin definitions (required)
 ├── materials.csv          ← Material properties (required)
 ├── mesh.py                ← Mesh definition with BINS_MESHES dict (required)
-└── CV36ST_v1_2.py         ← Scenario file - any name ending .py (required)
+└── scenario_name.py       ← Scenario file - any name ending .py (required)
                               (will auto-discover, must contain 'scenario' variable)
 ```
 
@@ -107,43 +101,6 @@ input_files_2/
 - ✓ Multiple variants easy to manage
 - ✓ No modifications to default input_files/
 - ✓ Clear separation between setup and repo
-
----
-
-### **Approach 2: OLD - Using Default input_files/ Folder**
-
-This is the original workflow using files in the `input_files/` folder.
-
-#### Command:
-```bash
-cd /path/to/PFC-Tritium-Transport
-./run_on_cluster/slurm_new_csv_jobs.sh scenario_name
-./run_on_cluster/slurm_new_csv_jobs.sh just_glow "1-5"
-./run_on_cluster/slurm_new_csv_jobs.sh --input-dir my_folder scenario_name
-```
-
-#### Required Folder Structure:
-```
-PFC-Tritium-Transport/
-├── input_files/
-│   ├── input_table.csv
-│   ├── materials.csv
-│   └── mesh.py
-│
-└── scenarios/
-    ├── do_nothing_K.py
-    ├── just_glow_K.py
-    └── ... (scenario files with 'scenario' variable)
-```
-
-#### How it Works:
-1. Scenario is loaded from `scenarios/` folder
-2. Materials and mesh loaded from `input_files/` or specified folder
-3. Results saved to `results_<scenario_name>/`
-
-#### Advantages:
-- ✓ Backward compatible with existing workflows
-- ✓ Reuse scenarios across multiple input definitions
 
 ---
 
@@ -262,7 +219,7 @@ Each .json file contains:
 
 | File | Location | Purpose |
 |------|----------|---------|
-| `slurm_new_csv_bin` | `run_on_cluster/` | NEW: Submit SLURM jobs from custom input folder |
+| `slurm_folder_jobs.sh` | `run_on_cluster/` | NEW: Submit SLURM jobs from custom input folder |
 | `run_new_csv_bin.py` | `run_on_cluster/` | Core simulation runner (works with both approaches) |
 | `run_bin_functions.py` | `run_on_cluster/` | Helper functions (scenario loading, etc.) |
 | `implantation_calculator.py` | Project root | Calculate implantation ranges/widths |

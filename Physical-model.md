@@ -13,6 +13,7 @@
 The McNabb–Foster formulation is used. Let $c_m$ be the mobile concentration and $c_{t,i}$ the trapped concentration for trap family $i$ with diffusivity $D(T)$, trap density $n_i$, trapping rate $k_i$, detrapping rate $p_i$, and volumetric sources $S_j$.
 
 **Mobile and trapped concentrations (evolution equations)**
+
 $$
 \begin{aligned}
 \frac{\partial c_m}{\partial t} &= \nabla\!\cdot\!\big(D\,\nabla c_m\big)
@@ -22,6 +23,7 @@ $$
 \mathbf{J} &= -\,D\,\nabla c_m.
 \end{aligned}
 $$
+
 
 ## Arrhenius‑Law Coefficients
 Diffusion, trapping/de‑trapping, and recombination coefficients follow Arrhenius laws (activation energies $E_\bullet$, pre‑exponentials $\bullet_0$):

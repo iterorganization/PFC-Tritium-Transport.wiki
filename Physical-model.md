@@ -11,7 +11,7 @@
 - Transport, trapping, and reaction parameters are identical for both isotopes (FESTIM2 cannot define different coefficients for each species).
 
 ## Bulk Physics
-The framework uses the McNabb–Foster formulation. Let \(c_m\) be the mobile concentration and \(c_{t,i}\) the trapped concentration for trap family \(i\), with diffusivity \(D(T)\), trap density \(n_i\), trapping rate \(k_i\), detrapping rate \(p_i\), and volumetric sources \(S_j\). The flux is Fickian.
+The framework uses the McNabb–Foster formulation. Let \(c_m\) be the mobile concentration and $(c_{t,i}$ the trapped concentration for trap family $i$, with diffusivity $D(T)$, trap density $n_i$, trapping rate $k_i$, detrapping rate $p_i$, and volumetric sources $S_j$. The flux is Fickian.
 
 **Mobile and trapped concentrations (evolution equations)**
 \[

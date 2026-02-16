@@ -67,9 +67,9 @@ This is the new workflow that allows complete isolation of case definitions.
 #### Command:
 ```bash
 cd /path/to/PFC-Tritium-Transport
-./run_on_cluster/slurm_new_csv_bin input_files
-./run_on_cluster/slurm_new_csv_bin input_files "1-5"          # Specific bins
-./run_on_cluster/slurm_new_csv_bin input_files "1-5, 10-15"   # Multiple ranges
+./run_on_cluster/slurm_folder_jobs.sh input_files
+./run_on_cluster/slurm_folder_jobs.sh input_files "1-5"          # Specific bins
+./run_on_cluster/slurm_folder_jobs.sh input_files "1-5, 10-15"   # Multiple ranges
 ```
 
 #### Required Input Folder Structure:
@@ -181,7 +181,7 @@ echo 'scenario = Scenario(...)' > my_scenario.py
 ### Step 4: Run the simulation
 ```bash
 cd /path/to/PFC-Tritium-Transport
-./run_on_cluster/slurm_new_csv_bin my_case
+./run_on_cluster/slurm_folder_jobs.sh my_case
 ```
 
 ### Step 5: Check results
@@ -272,10 +272,10 @@ nano my_new_case/input_table.csv
 nano my_new_case/my_scenario.py
 
 # 3. Run all bins
-./run_on_cluster/slurm_new_csv_bin my_new_case
+./run_on_cluster/slurm_folder_jobs.sh my_new_case
 
 # 4. Run specific bins (1-10)
-./run_on_cluster/slurm_new_csv_bin my_new_case "1-10"
+./run_on_cluster/slurm_folder_jobs.sh my_new_case "1-10"
 
 # 5. Monitor jobs
 squeue -u $USER

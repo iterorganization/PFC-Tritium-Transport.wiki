@@ -73,6 +73,14 @@ $$R(E,\theta) = C(\theta)\,e^{-E/E_0(\theta)} + R_\infty(\theta)$$
 | $R_\infty(\theta)$ | `2.27921626e-05 θ² + 3.91091848e-03 θ + 2.80846081e-01` |
 | $E_0(\theta)$ [eV] | `0.395762077 θ² − 52.5960886 θ + 2794.65408` |
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5dd638ad-a078-4520-9aec-382d27049c7b"
+       alt="Fitted implantation parameters for tungsten"
+       style="max-width: 900px; width: 100%; height: auto;">
+  <br>
+  <em>Figure X: Fitted curves of the implantation parameters for tungsten (W).</em>
+</p>
+
 ### SS (Stainless Steel) — `_compute_SS()`
 
 Range and width use a **quadratic-in-angle × power-law-in-energy** form, fitted to TRIM data at 0°, 45°, 60°, 80°:
@@ -95,6 +103,16 @@ Reflection coefficient uses the same functional form as W with SS-specific coeff
 | $C(\theta)$ | `−5.86020535e-5 θ² + 3.06110162e-3 θ + 0.31582` |
 | $R_\infty(\theta)$ | `1.1236e-4 θ² − 3.13524e-3 θ + 0.07494` |
 | $E_0(\theta)$ [eV] | `−0.100817948 θ² + 6.34713048 θ + 1844.87181` |
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f6990cf3-a8ee-40b7-8359-77cc669eacc9"
+       alt="Fitted implantation parameters for stainless steel"
+       style="max-width: 900px; width: 100%; height: auto;">
+  <br>
+  <em>Figure X: Fitted curves of the implantation parameters for stainless steel (SS).</em>
+</p>
+
 
 ### B (Boron) and other materials
 

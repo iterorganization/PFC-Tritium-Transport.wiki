@@ -12,7 +12,9 @@ The tool has three top-level stages: **data preparation**, **simulation** (via H
 
 **`PlasmaDataHandling`** (`plasma_data_handling/`) combines the binned data files with the pulse sequence from `scenario.py` to produce time- and bin-resolved flux and heat-load callables for every pulse type.
 
-**`ImplantationCalculator`** (`implantation_calculator.py`) derives $R_p$, $\sigma$, and the reflection coefficient $\gamma$ from TRIM-based empirical fits using the energy and angle columns in the binned data. Results are attached to each `Bin` object before the simulation runs.
+**`ImplantationCalculator`** (`implantat
+<img width="3504" height="2844" alt="workflow_PFCTT" src="https://github.com/user-attachments/assets/0bf80f3c-0782-40a7-b010-f55eea8af13d" />
+ion_calculator.py`) derives $R_p$, $\sigma$, and the reflection coefficient $\gamma$ from TRIM-based empirical fits using the energy and angle columns in the binned data. Results are attached to each `Bin` object before the simulation runs.
 
 ### 2. Simulation — HISP + FESTIM
 

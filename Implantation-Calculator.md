@@ -78,7 +78,7 @@ $$R(E,\theta) = C(\theta)\,e^{-E/E_0(\theta)} + R_\infty(\theta)$$
        alt="Fitted implantation parameters for tungsten"
        style="max-width: 900px; width: 100%; height: auto;">
   <br>
-  <em>Figure X: Fitted curves of the implantation parameters for tungsten (W).</em>
+  <em>Figure 1: Fitted curves of the implantation parameters for tungsten (W).</em>
 </p>
 
 ### SS (Stainless Steel) — `_compute_SS()`
@@ -110,7 +110,7 @@ Reflection coefficient uses the same functional form as W with SS-specific coeff
        alt="Fitted implantation parameters for stainless steel"
        style="max-width: 900px; width: 100%; height: auto;">
   <br>
-  <em>Figure X: Fitted curves of the implantation parameters for stainless steel (SS).</em>
+  <em>Figure 2: Fitted curves of the implantation parameters for stainless steel (SS).</em>
 </p>
 
 

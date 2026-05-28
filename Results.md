@@ -144,11 +144,8 @@ Examples of these post-processing outputs are shown below.
 <p align="center">
   <img src="https://github.com/user-attachments/assets/13605082-894d-4c36-895a-b1eca0da6a16"
        alt="Poloidal retention map"
-       style="max-width: 700px; width: 100%; height: auto;">
-  <br>
-  <em>Figure X: Poloidal map of tritium retention across the tokamak cross-section.</em>
+       style="max-height: 500px; width: auto;">
 </p>
-
 ---
 
 ### Inventory in depth bands over time
@@ -157,8 +154,6 @@ Examples of these post-processing outputs are shown below.
   <img src="https://github.com/user-attachments/assets/1587c312-26de-4a69-b8ec-45992b9ff476"
        alt="Inventory in depth bands over time"
        style="max-width: 900px; width: 100%; height: auto;">
-  <br>
-  <em>Figure X: Time evolution of hydrogen isotope inventory separated into distinct depth bands.</em>
 </p>
 
 ---
@@ -169,6 +164,4 @@ Examples of these post-processing outputs are shown below.
   <img src="https://github.com/user-attachments/assets/fe036fee-7f88-4cc0-aa29-6b25694b1a2a"
        alt="Single bin inventory over time"
        style="max-width: 900px; width: 100%; height: auto;">
-  <br>
-  <em>Figure X: Time evolution of hydrogen isotope inventory in a representative single bin.</em>
 </p>

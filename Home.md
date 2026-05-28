@@ -52,7 +52,9 @@ python main.py
 | [Input-Files-Reference](Input-Files-Reference.md) | `input_table.csv`, `materials.csv`, `mesh.py` column reference |
 | [Pulses-and-Scenarios](Pulses-and-Scenarios.md) | `Pulse` / `Scenario` classes, all pulse types, pulse definition modes |
 | [Pulse-Scaling-Factors](Pulse-Scaling-Factors.md) | `heat_scaling`, `flux_scaling`, `ion_scaling_factor` explained |
+| [Implantation-Calculator](Implantation-Calculator.md) | Range, width, reflection coefficient — models, inputs, how they feed into FESTIM |
 | [Temperature-Models](Temperature-Models.md) | Built-in W / B / SS models, custom `temperature_models.py` |
 | [Running-on-Cluster](Running-on-Cluster.md) | SLURM script usage, folder structure, monitoring jobs |
 | [Results](Results.md) | Output folder layout, JSON format, plotting scripts |
 | [Troubleshooting](Troubleshooting.md) | Common errors and fixes |
+

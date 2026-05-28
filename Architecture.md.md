@@ -1,50 +1,28 @@
 ## Overview
 
-PFC-Tritium-Transport is split into three concerns:
+![PFC-Tritium-Transport workflow](workflow_PFCTT.png)
 
-1. **Input handling** — parse CSVs, load materials, build `Bin` objects.
-2. **Scenario / pulse sequencing** — assemble the time-domain sequence that drives every simulation.
-3. **Transport backend** — HISP wraps FESTIM to solve the H/D/T diffusion–trapping PDE inside each bin.
+The tool has three top-level stages: **data preparation**, **simulation** (via HISP/FESTIM), and **post-processing**.
 
-```
-                ┌──────────────────────────────────────────────────────┐
-                │                 Input folder                         │
-                │  input_table.csv  materials.csv  mesh.py             │
-                │  <scenario>.py    temperature_models.py (optional)   │
-                └───────────────────────┬──────────────────────────────┘
-                                        │
-                         ┌──────────────▼────────────────┐
-                         │         CSVBinLoader          │
-                         │  bins_from_csv/csv_bin_loader │
-                         │  → Reactor(Bin, BinCollection)│
-                         └──────────────┬────────────────┘
-                                        │
-              ┌─────────────────────────▼──────────────────────────┐
-              │                   Bin  (csv_bin.py)                │
-              │  flux_id, sim_id, material, thickness,             │
-              │  cu_thickness, mode, location, surface_area,       │
-              │  ion_scaling_factor, BinConfiguration              │
-              └────────────┬──────────────┬─────────────────────┬──┘
-                           │              │                     │
-              ┌────────────▼───┐  ┌───────▼───────┐  ┌──────────▼───────────┐
-              │  Material      │  │  Scenario     │  │  PlasmaDataHandling  │
-              │  materials/    │  │  scenario.py  │  │  plasma_data_handling│
-              │  materials.csv │  │  (Pulse list) │  │  (.dat flux tables)  │
-              └────────────────┘  └───────────────┘  └──────────────────────┘
-                                         │                     │
-                         ┌───────────────▼─────────────────────▼────────┐
-                         │              HISP  (hisp/src/)               │
-                         │  new_mb_model.py  → FESTIM model             │
-                         │  temperature functions, BCs, mesh, exports   │
-                         └────────────────────────┬─────────────────────┘
-                                                  │
-                                    ┌─────────────▼──────────────┐
-                                    │     Results (JSON + bp)    │
-                                    │  results_<folder>/         │
-                                    │  profiles_<folder>/        │
-                                    │  checkpoints/              │
-                                    └───────────────────────────-┘
-```
+### 1. Data preparation — inside PFC-Tritium-Transport
+
+**Input folder** (`input_table.csv`, `materials.csv`, `scenario.py`, `mesh.py`, `temperature_models.py`) defines the geometry, materials, and pulse sequence for a campaign.
+
+**Auto-binning** (optional, `binning/auto_binning.py`) takes plasma edge code output (e.g. SOLPS-ITER) and reactor coordinates and produces the binned flux/energy/heat-load tables used by `PlasmaDataHandling`. This step is run once per plasma scenario; its output (`.dat` files) is referenced from `scenario.py`.
+
+**`PlasmaDataHandling`** (`plasma_data_handling/`) combines the binned data files with the pulse sequence from `scenario.py` to produce time- and bin-resolved flux and heat-load callables for every pulse type.
+
+**`ImplantationCalculator`** (`implantation_calculator.py`) derives $R_p$, $\sigma$, and the reflection coefficient $\gamma$ from TRIM-based empirical fits using the energy and angle columns in the binned data. Results are attached to each `Bin` object before the simulation runs.
+
+### 2. Simulation — HISP + FESTIM
+
+The **Runner** (`run_on_cluster/slurm_folder_jobs.sh` for cluster, `main.py` for local) submits one job per simulation ID. Each job calls **HISP**'s Simulation Builder, which assembles a FESTIM hydrogen-transport model for that bin (mesh, BCs, traps, temperature function, Gaussian source) and runs it. Bins are independent and can run in parallel.
+
+Per-bin outputs — retention over time, concentration profiles $C(x,t)$, and surface fluxes — are written as JSON files back to the input folder.
+
+### 3. Post-processing — Final Results
+
+Post-processing scripts (e.g. `cm_retention_analysis.py`, `depth_penetration.py`) aggregate per-bin JSON results into campaign-level outputs: total inventory over time, a poloidal retention map, and cumulative permeation.
 
 ---
 

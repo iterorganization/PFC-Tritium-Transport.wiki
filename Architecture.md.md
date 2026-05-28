@@ -8,37 +8,37 @@ PFC-Tritium-Transport is split into three concerns:
 
 ```
                 ┌──────────────────────────────────────────────────────┐
-                │                 Input folder                          │
+                │                 Input folder                         │
                 │  input_table.csv  materials.csv  mesh.py             │
-                │  <scenario>.py    temperature_models.py (optional)    │
+                │  <scenario>.py    temperature_models.py (optional)   │
                 └───────────────────────┬──────────────────────────────┘
                                         │
-                         ┌──────────────▼───────────────┐
+                         ┌──────────────▼────────────────┐
                          │         CSVBinLoader          │
                          │  bins_from_csv/csv_bin_loader │
                          │  → Reactor(Bin, BinCollection)│
                          └──────────────┬────────────────┘
                                         │
-              ┌─────────────────────────▼─────────────────────────┐
+              ┌─────────────────────────▼──────────────────────────┐
               │                   Bin  (csv_bin.py)                │
               │  flux_id, sim_id, material, thickness,             │
               │  cu_thickness, mode, location, surface_area,       │
               │  ion_scaling_factor, BinConfiguration              │
-              └────────────┬──────────────┬─────────────────────┬─┘
+              └────────────┬──────────────┬─────────────────────┬──┘
                            │              │                     │
-              ┌────────────▼───┐  ┌───────▼──────┐  ┌──────────▼──────────┐
+              ┌────────────▼───┐  ┌───────▼───────┐  ┌──────────▼───────────┐
               │  Material      │  │  Scenario     │  │  PlasmaDataHandling  │
               │  materials/    │  │  scenario.py  │  │  plasma_data_handling│
               │  materials.csv │  │  (Pulse list) │  │  (.dat flux tables)  │
-              └────────────────┘  └───────────────┘  └─────────────────────┘
+              └────────────────┘  └───────────────┘  └──────────────────────┘
                                          │                     │
-                         ┌───────────────▼─────────────────────▼──────┐
+                         ┌───────────────▼─────────────────────▼────────┐
                          │              HISP  (hisp/src/)               │
                          │  new_mb_model.py  → FESTIM model             │
                          │  temperature functions, BCs, mesh, exports   │
-                         └────────────────────────┬────────────────────┘
+                         └────────────────────────┬─────────────────────┘
                                                   │
-                                    ┌─────────────▼─────────────┐
+                                    ┌─────────────▼──────────────┐
                                     │     Results (JSON + bp)    │
                                     │  results_<folder>/         │
                                     │  profiles_<folder>/        │

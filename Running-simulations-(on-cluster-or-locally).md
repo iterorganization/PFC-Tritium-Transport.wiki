@@ -75,32 +75,6 @@ python run_on_cluster/run_new_csv_bin.py \
 
 ---
 
-## SLURM job parameters (defaults)
-
-| Parameter | Value | Notes |
-|---|---|---|
-| `--time` | `300:00:00` | 300-hour wall time per job |
-| `--ntasks` | `1` | Single task per bin |
-| `--cpus-per-task` | `1` | Single CPU (FESTIM serial mode) |
-| `--mem` | `1gb` | 1 GB RAM per job |
-| `--partition` | `all` | SCDCC default partition |
-
-To change these, edit the `sbatch` here-doc block inside `slurm_folder_jobs.sh`.
-
----
-
-## Module environment
-
-The script loads the IMAS module and then **unloads** the following to avoid conflicts with the conda environment:
-
-```
-SciPy-bundle, Python-bundle-PyPI, Python, numpy, mpi4py, scifem
-```
-
-It also sets `PYTHONNOUSERSITE=1` and `unset PYTHONPATH` to prevent user-site packages from interfering.
-
----
-
 ## Log files
 
 Logs are written to `<input_folder>/logs/`:

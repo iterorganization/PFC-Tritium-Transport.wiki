@@ -1,12 +1,11 @@
 ## Overview
 
-
 <p align="center">
   <img src="https://github.com/user-attachments/assets/8a535db8-9faa-4f1c-93eb-e213a21f32a8"
        width="600"
-       alt="PFC-Tritium-Transport workflow">
+       alt="PFC-Tritium-Transport workflow"><br>
+  <em>Figure 1: PFC-Tritium-Transport workflow</em>
 </p>
-
 
 
 The tool has three top-level stages: **data preparation**, **simulation** (via HISP/FESTIM), and **post-processing**.

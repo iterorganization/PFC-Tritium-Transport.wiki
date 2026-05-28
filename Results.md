@@ -144,7 +144,7 @@ Examples of these post-processing outputs are shown below.
 <p align="center">
   <img src="https://github.com/user-attachments/assets/13605082-894d-4c36-895a-b1eca0da6a16"
        alt="Poloidal retention map"
-       style="max-height: 500px; width: auto;">
+       style="max-height: 300px; width: auto;">
 </p>
 ---
 

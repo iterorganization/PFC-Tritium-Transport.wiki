@@ -117,37 +117,16 @@ logs/
 
 ## Monitoring jobs
 
-```bash
-# Check running jobs
-squeue -u $USER
-
-# Watch job queue
-watch -n 30 squeue -u $USER
-
-# Read stdout for a specific sim
-cat my_input_folder/logs/sim_1_<jobid>.out
-
-# Check for errors
-cat my_input_folder/logs/sim_1_<jobid>.err
-```
-
----
-
-## Checking results
-
-Results appear in `<input_folder>/results_<folder_name>/` as JSON files, one per completed sim ID (see [Results](Results.md)).  
-VTX checkpoint files (`.bp`) appear in `<input_folder>/checkpoints/`.
+Use `check_progress.py` to get a completion summary and per-job progress table from the logs:
 
 ```bash
-# Count completed results
-ls my_input_folder/results_my_input_folder/*.json | wc -l
-
-# Check which sim IDs are done
-ls my_input_folder/results_my_input_folder/
-# → sim_1_flux_1_w_highwetted.json
-# → sim_2_flux_1_w_lowwetted.json
-# → …
+python check_progress.py my_input_folder
 ```
+
+It reads the `.out` and `.err` files in `<input_folder>/logs/` and prints:
+- A **completion status summary** — how many jobs completed, failed, or are still running
+- A **per-job progress table** with elapsed/remaining time estimates
+- Crash indicators (solver divergence, Python exceptions, segfaults) detected from `.err` files
 
 ---
 
